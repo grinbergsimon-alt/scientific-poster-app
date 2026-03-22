@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>יוצר פוסטרים מדעיים</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app-container">
+    <!-- FORM SECTION -->
+    <div id="form-section">
+        <div class="form-header">
+            <h1>יוצר פוסטרים מדעיים</h1>
+            <p>מלא את הפרטים ליצירת פוסטר מקצועי לכנס מדעי</p>
+        </div>
+
+        <form id="poster-form">
+            <!-- General Info -->
+            <div class="form-group">
+                <h2>פרטים כלליים</h2>
+                <label for="posterTitle">כותרת המחקר</label>
+                <input type="text" id="posterTitle" placeholder="למשל: השפעת חלבון X על תהליך Y בתאי Z" required>
+
+                <label for="authors">חוקרים (מופרדים בפסיקים)</label>
+                <input type="text" id="authors" placeholder="למשל: ישראל ישראלי*, רחל כהן, דוד לוי" required>
+
+                <label for="labName">שם המעבדה / מחלקה</label>
+                <input type="text" id="labName" placeholder="למשל: המעבדה לנוירוביולוגיה מולקולרית" required>
+
+                <label for="institution">מוסד אקדמי</label>
+                <input type="text" id="institution" placeholder="למשל: האוניברסיטה העברית בירושלים">
+
+                <label for="contactEmail">אימייל ליצירת קשר</label>
+                <input type="email" id="contactEmail" placeholder="researcher@university.ac.il">
+            </div>
+
+            <!-- Introduction -->
+            <div class="form-group">
+                <h2>מבוא (Introduction)</h2>
+                <label for="introduction">רקע מדעי ומטרות המחקר</label>
+                <textarea id="introduction" rows="5" placeholder="תאר את הרקע המדעי, הבעיה הנחקרת, ומטרות המחקר..." required></textarea>
+            </div>
+
+            <!-- Methods -->
+            <div class="form-group">
+                <h2>שיטות (Methods)</h2>
+                <label for="methods">שיטות המחקר</label>
+                <textarea id="methods" rows="4" placeholder="תאר את השיטות, הטכניקות והכלים ששימשו במחקר..."></textarea>
+            </div>
+
+            <!-- Results -->
+            <div class="form-group">
+                <h2>תוצאות (Results)</h2>
+                <label for="results">ממצאים עיקריים</label>
+                <textarea id="results" rows="5" placeholder="תאר את הממצאים העיקריים של המחקר..."></textarea>
+
+                <label>תמונות / גרפים (עד 4 קבצים)</label>
+                <div class="image-upload-area" id="imageUploadArea">
+                    <input type="file" id="imageUpload" multiple accept="image/*" style="display:none">
+                    <button type="button" class="upload-btn" onclick="document.getElementById('imageUpload').click()">
+                        📎 העלה תמונות
+                    </button>
+                    <div id="imagePreviewList"></div>
+                </div>
+                <label for="figureCaptions">כיתובים לתמונות (אחד בכל שורה)</label>
+                <textarea id="figureCaptions" rows="3" placeholder="תמונה 1: ...&#10;תמונה 2: ..."></textarea>
+            </div>
+
+            <!-- Conclusions -->
+            <div class="form-group">
+                <h2>מסקנות (Conclusions)</h2>
+                <label for="conclusions">מסקנות עיקריות</label>
+                <textarea id="conclusions" rows="4" placeholder="סכם את המסקנות העיקריות של המחקר..."></textarea>
+            </div>
+
+            <!-- References -->
+            <div class="form-group">
+                <h2>מקורות (References)</h2>
+                <label for="references">רשימת מקורות</label>
+                <textarea id="references" rows="3" placeholder="1. Author et al., Journal (Year)&#10;2. ..."></textarea>
+            </div>
+
+            <!-- Acknowledgments -->
+            <div class="form-group">
+                <h2>תודות (Acknowledgments)</h2>
+                <label for="acknowledgments">תודות ומימון</label>
+                <textarea id="acknowledgments" rows="2" placeholder="מימון: קרן מדע ישראל..."></textarea>
+            </div>
+
+            <!-- Style Options -->
+            <div class="form-group">
+                <h2>עיצוב</h2>
+                <label for="colorScheme">ערכת צבעים</label>
+                <select id="colorScheme">
+                    <option value="blue">כחול אקדמי</option>
+                    <option value="green">ירוק מדעי</option>
+                    <option value="red">אדום-בורדו</option>
+                    <option value="purple">סגול</option>
+                    <option value="teal">טורקיז</option>
+                    <option value="dark">כהה מודרני</option>
+                </select>
+
+                <label for="posterLayout">פריסה</label>
+                <select id="posterLayout">
+                    <option value="two-column">שתי עמודות</option>
+                    <option value="three-column">שלוש עמודות</option>
+                </select>
+
+                <label for="posterLang">שפת הפוסטר</label>
+                <select id="posterLang">
+                    <option value="he">עברית (ימין לשמאל)</option>
+                    <option value="en">English (Left to Right)</option>
+                </select>
+
+                <label>לוגו מוסד</label>
+                <input type="file" id="logoUpload" accept="image/*">
+            </div>
+
+            <button type="submit" class="generate-btn">🎨 צור פוסטר</button>
+        </form>
+    </div>
+
+    <!-- POSTER PREVIEW -->
+    <div id="preview-section" style="display:none">
+        <div class="preview-toolbar">
+            <button onclick="goBack()" class="toolbar-btn">← חזור לעריכה</button>
+            <button onclick="downloadPoster()" class="toolbar-btn primary">⬇ הורד כ-PDF</button>
+            <button onclick="printPoster()" class="toolbar-btn">🖨 הדפס</button>
+        </div>
+        <div id="poster-wrapper">
+            <div id="poster" class="poster"></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
